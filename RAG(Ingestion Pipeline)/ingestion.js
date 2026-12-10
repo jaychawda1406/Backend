@@ -41,7 +41,7 @@ const vector = await embeddings.embedDocuments(chunks)
 const pc = new Pinecone({ apiKey: process.env.PINECONE_API_KEY });
 const index = pc.index("cohort-rag");
 await index.upsert({
-	documents: vectors.map((vector, index) => {
+	documents: vector.map((vector, index) => {
 		return {
 			_id: `chunk-${index}`,
 			embeddings: vector,
