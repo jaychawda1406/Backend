@@ -95,3 +95,219 @@ Jab khud se batao toh annotation
 //     price: 1200
 // }
 
+/**
+ * functions
+ */
+
+// type SUM = (a: number, b: number) => number
+
+// const sum: SUM = (a, b) => { return a + b }
+// // sum(4, "45") //Error: Argument of type "45" is String
+
+// function sum(a: number, b: number): number { // Different way to declare and write a function
+//     return a + b
+// }
+
+// type User = {
+//     _id: string,
+//     name: string,
+//     email: string,
+// }
+
+
+// function greet(user: User): never {
+//     // console.log(`Hello, ${user.name}!`)
+//     throw new Error(`Hello, ${user.name}!`)
+// }
+
+
+// greet({
+//     _id: "123",
+//     name: "Alice",
+//     email: "alice@example.com"
+// })
+
+/**
+ * function optional parameters
+ */
+
+// function greetUser(name: string, age?: number): void {
+//     console.log(`Hello, ${name}!`)
+//     if (age !== undefined) {
+//         if (age > 18) {
+//             console.log(`You are an adult.`)
+//         } else {
+//             console.log(`You are not an adult.`)
+//         }
+//     }
+// }
+
+// greetUser("Alice", 23);
+
+// /**
+//  * function default parameters
+//  */
+// function greetUserWithDefault(name: string, age = 18): void {
+//     console.log(`Hello, ${name}!, your age is ${age}`)
+// }
+
+// greetUserWithDefault("Alice", 20);
+
+
+/**
+ * function rest parameters
+ */
+
+// function sumAll(...numbers: number[]): number {
+//     return numbers.reduce((acc, curr) => acc + curr, 0)
+// }
+// console.log(sumAll(2, 4))
+
+
+/**
+ * Union types
+ */
+// type Passcode = string | number
+
+// function logPasscode(passcode: Passcode) {
+//     if (typeof passcode == "string")
+//         console.log(passcode.toUpperCase())
+//     else
+//         console.log(passcode)
+// }
+// logPasscode("1234")
+
+
+/**
+ * Union of literal types
+ */
+// type HttpMethod = "GET" | "POST" | "PUT" | "DELETE" | 23
+
+// let method: HttpMethod
+
+// method = 'GET'
+// method = "POST"
+// method = "PUT"
+// method = "DELETE"
+
+
+// type User = {
+//     readonly _id: string,
+//     name: string,
+//     email: string,
+//     age: number
+// }
+
+// type FetchData =
+//     { status: 200, user: User } |
+//     { status: 401, error: string }
+
+
+// function getUserData(): FetchData {
+//     return {
+//         status: 401,
+//         error: "Unauthorized"
+//     }
+// }
+
+/**
+ * Narrowing
+ */
+
+// type Admin = {
+//     name: string,
+//     deleteAll: () => void
+// }
+
+// type TeamLead = {
+//     name: string,
+//     manageTeam: () => void
+// }
+
+// type RegularUser = {
+//     name: string,
+// }
+
+// function performAction(user: Admin | TeamLead | RegularUser): void {
+//     if ("deleteAll" in user) {
+//         user.deleteAll()
+//     } else if ("manageTeam" in user) {
+//         user.manageTeam()
+//     }else {
+//         console.log(`Hello, ${user.name}!`)
+//     }
+// }
+
+/* Classes */
+
+// class Admin {
+//     name: string
+//     deleteAll(): void {
+//         console.log(`${this.name} deleted all.`)
+//     }
+
+//     constructor(name: string) {
+//         this.name = name
+//     }
+// }
+
+// class Manager {
+//     name: string
+//     manageTeam(): void {
+//         console.log(`${this.name} is managing the team.`)
+//     }
+
+//     constructor(name: string) {
+//         this.name = name
+//     }
+// }
+
+// class Employee {
+//     name: string
+
+//     constructor(name: string) {
+//         this.name = name
+//     }
+// }
+
+// function greetUser(user: Admin | Manager | Employee): void {
+
+//     if(user instanceof Admin){
+//         console.log(`Hello, Admin!`)
+//     }
+
+//     if(user instanceof Manager){
+//         console.log(`Hello, Manager!`)
+//     }
+
+//     if(user instanceof Employee){
+//         console.log(`Hello, Employee!`)
+//     }
+// }
+
+// const user = new Manager("Alice")
+// greetUser(user)
+
+/* Optional chaining(?) and Nullish coalescing(??) */
+
+// type User = {
+//     readonly _id: string,
+//     name: string,
+//     email: string,
+//     age: number,
+//     address?: {
+//         state: string
+//     }
+// }
+
+
+// function greet(user?: User) {
+//     console.log(user?.age ?? "hello")
+// }
+
+// greet({
+//     _id: "1",
+//     name: "Alice",
+//     email: "alice@example.com",
+//     age: 0
+// })
