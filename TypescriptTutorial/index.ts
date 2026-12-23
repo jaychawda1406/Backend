@@ -311,3 +311,234 @@ Jab khud se batao toh annotation
 //     email: "alice@example.com",
 //     age: 0
 // })
+
+
+/* Interface */
+
+// interface User {
+//     readonly _id: string,
+//     name: string,
+//     email: string,
+//     hashedPassword: string
+// }
+
+
+// interface Admin extends User {
+//     role: "admin",
+//     permissions: string[],
+//     name: number
+// }
+
+// type User = {
+//     readonly _id: string,
+//     name: string,
+//     email: string,
+//     hashedPassword: string
+// }
+
+// type Admin = User & {
+//     role: "admin",
+//     permissions: string[],
+//     name: number
+// }
+
+// let user: Admin
+
+
+// user.name = "abc"
+
+
+
+
+
+// const user = {
+//     _id: "1",
+//     name: "Alice",
+//     role: "employee"
+// } satisfies User
+
+// const admin = {
+//     _id: "2",
+//     name: "Bob",
+//     role: "admin"
+// } satisfies User
+
+
+// function fetchResponse() {
+//     return JSON.parse('{"status": "ok"}') as { status: string }
+// }
+
+
+// const data = fetchResponse()
+
+/**
+ * keyof
+ */
+
+// interface User {
+//     readonly _id: string,
+//     name: string,
+//     role: "admin" | "manager" | "employee"
+// }
+
+// type Keys = keyof User // "_id" | "name" | "role"
+
+// let key: Keys
+
+/**
+ * typeof
+ */
+
+// let user = {
+//     _id: "1",
+//     name: "Alice",
+//     role: "employee"
+// }
+
+// type User = typeof user
+
+/**
+ * const
+ */
+
+// let userNames = ["Alice", "Bob", "Charlie"] as const
+
+// userNames.pop()
+
+/**
+ * Enum
+ */
+
+// enum Role {
+//     Admin = "admin",
+//     Manager = "manager",
+//     Employee = "employee"
+// }
+
+
+// let user = {
+//     _id: "1",
+//     name: "Alice",
+//     role: Role.Manager
+// }
+
+/**
+ * Generics
+ */
+
+
+// function getFirstElement<T>(arr: T[]): T | undefined {
+//     return arr[0]
+// }
+
+// let first = getFirstElement(["a", "b", "c", 1])
+
+
+// if (typeof first === "string")
+//     first?.toUpperCase()
+
+// interface User {
+//     readonly _id: string,
+//     name: string,
+//     role: "admin" | "manager" | "employee"
+// }
+
+// function getUserData(id: string): Promise<User> {
+//     return Promise.resolve({
+//         _id: id,
+//         name: "Alice",
+//         role: "employee"
+//     })
+// }
+
+// type UserType = Awaited<ReturnType<typeof getUserData>>
+
+
+/**
+ * user = { _id,email,hashedPassword,name,createdAt, updatedAt }
+ * 
+ * req.body = { email, password, name }
+ * 
+ * response = { id,name,email }
+ */
+
+
+/**
+ * Utility types 
+ */
+
+
+/**
+ * DTO
+ */
+// interface User {
+//     readonly _id: string,
+//     email: string,
+//     hashedPassword: string,
+//     name?: string,
+//     createdAt: Date,
+//     updatedAt: Date
+// }
+
+// type UserRequestBody = Pick<User, "email" | "name" | "_id">
+
+// type UserResponse = Omit<User, "hashedPassword" | "createdAt" | "updatedAt" | "_id" | "dob">
+
+// type updateUser = Partial<User>
+
+// type ReadOnlyUser = Readonly<User>
+
+// type RequiredUser = Required<User>
+
+// const user: RequiredUser = {
+//     _id: "1",
+//     email: "alice@example.com",
+//     hashedPassword: "hashedpassword",
+//     name: "Alice",
+//     createdAt: new Date(),
+//     updatedAt: new Date()
+// }
+
+// const userCache: Record<string, User> = {
+//     "user_1": {
+//         _id: "1",
+//         email: "alice@example.com",
+//         hashedPassword: "hashedpassword",
+//         name: "Alice",
+//         createdAt: new Date(),
+//         updatedAt: new Date()
+//     }
+// }
+
+
+// type Username = string | null | undefined | number | { firstName: string, lastName: string }
+
+// type DefiniteUsername = NonNullable<Username>
+
+
+export interface User {
+    email: string,
+    name: string,
+    getName(): string | undefined
+}
+
+
+
+class UserClass implements User {
+    readonly email: string
+    name: string
+    private readonly role: "admin" | "manager" | "employee"
+
+    getName(): string | undefined {
+        console.log(this.role)
+        return this.name
+    }
+
+    constructor(email: string, name: string, role: "admin" | "manager" | "employee") {
+        this.email = email
+        this.name = name
+        this.role = role
+    }
+}
+
+const user = new UserClass("alice@example.com", "Alice", "admin")
