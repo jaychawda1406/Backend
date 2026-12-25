@@ -6,6 +6,10 @@ services:
       - "8081:3000"
     networks:
       - production
+    environment:
+      - MONGO_URL=mongodb://mongo:27017
+      - REDIS_URL=redis://redis:6379
+      
   mongo:
     image: mongo:9
     healthcheck:
